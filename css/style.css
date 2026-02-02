@@ -1,0 +1,108 @@
+html{
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #dedede;
+    padding: 5px;
+    margin: 15px;
+    font-size: 25px;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 1.95em;
+}
+
+h2{
+    text-align: center;
+}
+
+li{
+    margin-top: 20px;
+}
+
+img{
+    border: 5px solid blue;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+figure {
+    background-color: white;
+    border: 2px solid #333;
+    padding: 10px;
+    text-align: center;
+    overflow: hidden;
+}
+
+figcaption {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.label{
+    text-align: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+/* Mobile view - one column grid with 10px gap */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+/* Tablet view - triggers at 772px */
+@media (min-width: 772px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    figure {
+        border-radius: 50%;
+    }
+
+    img {
+        border-radius: 50%;
+    }
+
+    .grid figure:last-child {
+        grid-column: 1 / 3;
+    }
+}
+
+/* Large screen view - triggers at 992px */
+@media (min-width: 992px) {
+    figure {
+        border-radius: 0;
+    }
+
+    img {
+        border-radius: 0;
+    }
+
+    .grid figure:nth-child(3n) {
+        grid-column: 1 / 3;
+    }
+}
+
+/* Prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+    figure {
+        background-color: #2b2b2b;
+        color: #f4e5a3;
+        border-color: black;
+    }
+}
